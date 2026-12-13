@@ -2,6 +2,14 @@
 
 This file tracks key architectural and implementation decisions that affect long-term behavior.
 
+## 2026-12-13 - Share the P3C chamber stream through go2rtc
+
+Use the existing go2rtc relay and printer-first helper for the P3C built-in camera. Keep the complete upstream source in a private credential file accessible to go2rtc. Only the alias belongs in the recorder. Leave Moonraker unset.
+
+One upstream connection served two browser viewers and simultaneous RTSP capture on the verified system. The browser player, FFprobe, video-only MP4 copy and manual timelapse renderer worked with the alias. Direct authenticated RTSPS in a camera definition would place the code in editable configuration and diagnostics and would still need a browser-compatible preview. There is no need for a Bambu adapter, separate recorder or Bambuddy dependency.
+
+The camera was available in cloud mode after enabling LAN Liveview. Firmware and printer control settings remained unchanged. Missing printer metadata stays visible as unavailable. No Bambu automatic trigger is provided. See [P3C setup](P3C.md).
+
 ## 2026-03-07 - Keep Printer NVR Single-Service and Docker-First
 
 Decision:

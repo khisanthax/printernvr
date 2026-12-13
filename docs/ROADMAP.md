@@ -140,6 +140,14 @@ Active project direction:
 Deprecated compatibility:
 - GoPro capture remains loadable in the codebase but is no longer a planned expansion path
 
+## P3C camera integration (December 2026)
+
+- [x] Add a [camera-only printer example and setup guide](P3C.md) using a protected go2rtc source. Verify printer-first and legacy configuration coexistence.
+- [x] Verify cloud-mode viewing during a print, shared viewing and recording, manual and timed MP4s, clip playback and downloads, manual timelapse rendering, tab recovery and recorder restart.
+- [ ] Check a full printer power cycle and idle operation when the printer is available. Recheck Liveview after power loss. Verify Handy separately.
+
+Camera support does not include printer control, Bambu telemetry or automatic print triggers.
+
 ## Updated Phased Roadmap
 
 Status key:

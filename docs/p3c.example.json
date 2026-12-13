@@ -1,0 +1,20 @@
+{
+  "printers": [
+    {
+      "id": "bambu_p3c",
+      "name": "Bambu P3C",
+      "enabled": true,
+      "default_camera_id": "p3c_chamber",
+      "cameras": [
+        {
+          "id": "p3c_chamber",
+          "name": "Bambu P3C Chamber",
+          "mode": "go2rtc_helper",
+          "go2rtc_base_url": "http://relay.example.invalid:1984",
+          "stream_name": "p3c_chamber",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

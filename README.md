@@ -191,6 +191,10 @@ Legacy top-level `cameras` configs still load for existing installs.
 Printer NVR normalizes both config shapes internally, while recording routes and clips continue to use `camera_id`.
 When saved through `/cameras`, config is written in the printer-first `printers` shape.
 
+### Bambu Lab P3C
+
+Use the [P3C setup and recovery guide](docs/P3C.md) to add the built-in chamber camera with cloud mode retained. The [printer-first example](docs/p3c.example.json) uses a go2rtc stream alias. Keep the LAN access code on the relay. Manual recording and interval timelapses work without Moonraker.
+
 ### Mode 1: go2rtc Helper Mode
 
 Provide:
