@@ -4,7 +4,7 @@ This file tracks key architectural and implementation decisions that affect long
 
 ## 2026-12-13 - Share the P3C chamber stream through go2rtc
 
-Use the existing go2rtc relay and printer-first helper for the P3C built-in camera. Keep the complete upstream source in a private credential file accessible to go2rtc. Only the alias belongs in the recorder. Leave Moonraker unset.
+Use the existing go2rtc relay and printer-first configuration for the P3C built-in camera. Manual URLs let the browser prefer MSE for this camera alone. In a side-by-side test, Chromium dropped fewer frames with MSE than with the default WebRTC preview. Keep the complete upstream source in a private credential file accessible to go2rtc. Only the alias belongs in the recorder. Leave Moonraker unset.
 
 One upstream connection served two browser viewers and simultaneous RTSP capture on the verified system. The browser player, FFprobe, video-only MP4 copy and manual timelapse renderer worked with the alias. Direct authenticated RTSPS in a camera definition would place the code in editable configuration and diagnostics and would still need a browser-compatible preview. There is no need for a Bambu adapter, separate recorder or Bambuddy dependency.
 

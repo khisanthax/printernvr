@@ -141,7 +141,7 @@ Retention config:
 
 ### P3C camera-only printer
 
-The P3C uses the same nested camera and go2rtc helper as other printers. The printer exposes H.264 video over RTSPS. go2rtc retrieves the full upstream source from a private credential file at startup and connects on demand. Browser iframes use the relay's HTTP player. FFprobe, video-only stream copy and interval capture use the relay's RTSP alias over TCP. None of those consumers needs the printer access code.
+The P3C uses a nested camera with manual URLs for the existing go2rtc relay. The printer exposes H.264 video over RTSPS. go2rtc retrieves the full upstream source from a private credential file at startup and connects on demand. Browser iframes use the relay's HTTP player with Media Source Extensions (MSE) preferred and HLS as a fallback. FFprobe, video-only stream copy and interval capture use the relay's RTSP alias over TCP. None of those consumers needs the printer access code.
 
 The recorder still groups by printer ID and stores clips by camera ID. An absent Moonraker URL leaves telemetry unavailable and requires a manual timelapse stop. Live wall refresh, retention, sidecars and existing camera IDs are unchanged. See [P3C setup and recovery](P3C.md) for credential isolation and the relay's certificate verification limits.
 

@@ -9,10 +9,10 @@
         {
           "id": "p3c_chamber",
           "name": "Bambu P3C Chamber",
-          "mode": "go2rtc_helper",
-          "go2rtc_base_url": "http://relay.example.invalid:1984",
-          "stream_name": "p3c_chamber",
-          "enabled": true
+          "mode": "manual_urls",
+          "enabled": true,
+          "preview_url": "http://relay.example.invalid:1984/stream.html?src=p3c_chamber&mode=mse,hls",
+          "record_url": "rtsp://relay.example.invalid:8554/p3c_chamber"
         }
       ]
     }

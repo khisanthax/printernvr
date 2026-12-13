@@ -26,7 +26,10 @@ class CameraOnlyPrinterTests(TestCase):
         self.assertEqual(card.default_camera_id, "p3c_chamber")
         self.assertTrue(card.preview_available)
         self.assertEqual(card.preview_mode, "embedded")
-        self.assertEqual(card.preview_url, "http://relay.example.invalid:1984/stream.html?src=p3c_chamber")
+        self.assertEqual(
+            card.preview_url,
+            "http://relay.example.invalid:1984/stream.html?src=p3c_chamber&mode=mse,hls",
+        )
         self.assertFalse(card.has_metadata_source)
         self.assertFalse(card.metadata_available)
         for field in ("progress_percent", "extruder_current_temp", "bed_current_temp", "eta_text"):
@@ -58,6 +61,10 @@ class CameraOnlyPrinterTests(TestCase):
             self.assertEqual(set(by_id), {"front", "p3c_chamber"})
             for field in ("printer_id", "moonraker_url", "record_url", "output_subdir"):
                 self.assertEqual(getattr(by_id["front"], field), existing[field])
-            self.assertIsNone(by_id["p3c_chamber"].moonraker_url)
+            p3c = by_id["p3c_chamber"]
+            self.assertIsNone(p3c.moonraker_url)
+            example, = load_camera_config(EXAMPLE)
+            self.assertEqual(p3c.preview_url, example.preview_url)
+            self.assertEqual(p3c.record_url, example.record_url)
             self.assertEqual(by_id["p3c_chamber"].output_subdir, "p3c_chamber")
             self.assertEqual({p.id for p in reloaded}, {"existing", "bambu_p3c"})
